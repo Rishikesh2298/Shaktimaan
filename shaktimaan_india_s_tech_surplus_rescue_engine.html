@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaktimaan - India's Tech & Surplus Rescue Force</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Configuration for customized Shaktimaan branding (Saffron, Crimson, Gold & Cyber) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        shakti: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#e11d48', // Crimson Red
+                            600: '#be123c',
+                            700: '#9f1239',
+                            gold: '#fbbf24', // Golden Aura
+                            saffron: '#ea580c', // Indian Saffron Power
+                        },
+                        cyber: {
+                            50: '#f0fdfa',
+                            500: '#06b6d4', // Cyber Cyan for AI automation elements
+                            600: '#0891b2',
+                            950: '#083344',
+                        },
+                        eco: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981', // Emerald Carbon-Saver Green
+                            600: '#059669',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons for high visual fidelity -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Inter & Rajdhani (for superhero/tech look) Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .header-font {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .scroll-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hidden {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom Aura Glow Effect representing Shaktimaan's Chakra */
+        .chakra-glow {
+            box-shadow: 0 0 25px rgba(234, 88, 12, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-shakti-500 selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-shakti-600 via-shakti-saffron to-shakti-gold text-slate-950 text-xs font-black px-4 py-2.5 text-center flex items-center justify-center gap-2 shadow-inner uppercase tracking-wider">
+        <i data-lucide="zap" class="w-4 h-4 animate-bounce"></i>
+        <span>Shakti Grid Status: Active. 412 Idle GPU instances & local food batches rescued in the last 60 minutes!</span>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="bg-slate-950/95 border-b border-slate-800/80 sticky top-0 z-40 shadow-xl backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo with Shaktimaan Theme -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('browse')">
+                <div class="bg-gradient-to-tr from-shakti-saffron via-shakti-500 to-shakti-gold p-2.5 rounded-full text-slate-950 shadow-lg shadow-shakti-saffron/30 relative overflow-hidden group">
+                    <i data-lucide="shield-alert" class="w-6 h-6 animate-pulse relative z-10"></i>
+                    <div class="absolute inset-0 bg-white/20 scale-0 group-hover:scale-100 transition-transform duration-300 rounded-full"></div>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-shakti-gold via-shakti-saffron to-shakti-500 bg-clip-text text-transparent uppercase header-font">Shaktimaan</span>
+                    <span class="block text-[10px] text-slate-400 font-bold uppercase tracking-widest -mt-1">Surplus Savior Engine</span>
+                </div>
+            </div>
+
+            <!-- Global Indian Location Selector -->
+            <div class="hidden lg:flex items-center gap-2 bg-slate-900 hover:bg-slate-800 px-4 py-2 rounded-full text-xs font-bold text-slate-200 border border-slate-800 cursor-pointer transition-all">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-shakti-saffron"></i>
+                <select id="global-location" onchange="updateLocationCoordinates()" class="bg-transparent text-slate-200 focus:outline-none cursor-pointer font-bold">
+                    <option value="hsr" class="bg-slate-900 text-slate-100">HSR Layout, Bengaluru</option>
+                    <option value="indiranagar" class="bg-slate-900 text-slate-100">Indiranagar, Bengaluru</option>
+                    <option value="koramangala" class="bg-slate-900 text-slate-100">Koramangala, Bengaluru</option>
+                    <option value="dlf3" class="bg-slate-900 text-slate-100">DLF Cybercity, Gurugram</option>
+                    <option value="bkc" class="bg-slate-900 text-slate-100">BKC, Mumbai</option>
+                </select>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-1 sm:gap-2">
+                <button onclick="switchTab('browse')" id="nav-browse" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-shakti-saffron bg-shakti-saffron/10 border border-shakti-saffron/20">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <span>Browse Pipeline</span>
+                </button>
+                <button onclick="switchTab('merchant')" id="nav-merchant" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Broadcast Idle Asset</span>
+                </button>
+                <button onclick="switchTab('impact')" id="nav-impact" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
+                    <span>Saviour Impact</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ============================================ -->
+        <!-- BROWSE DEALS TAB -->
+        <!-- ============================================ -->
+        <section id="tab-browse" class="space-y-6">
+            <!-- Hero Banner: Shaktimaan Core Theme -->
+            <div class="bg-gradient-to-r from-slate-950 via-shakti-700/20 to-slate-950 rounded-3xl p-6 md:p-10 text-white relative overflow-hidden shadow-2xl border border-shakti-500/20 chakra-glow">
+                <!-- Rotating Shaktimaan Golden Chakra SVG in Background -->
+                <div class="absolute right-[-80px] top-[-80px] w-96 h-96 opacity-10 animate-spin-slow pointer-events-none text-shakti-gold">
+                    <svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full">
+                        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="5 5" />
+                        <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="2" fill="none" />
+                        <path d="M 50 0 L 50 100 M 0 50 L 100 50 M 15 15 L 85 85 M 15 85 L 85 15" stroke="currentColor" stroke-width="1" />
+                    </svg>
+                </div>
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-shakti-saffron/10 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10 max-w-4xl space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-gradient-to-r from-shakti-saffron to-shakti-gold text-slate-950 text-[11px] px-3.5 py-1.5 rounded-full font-black uppercase tracking-widest shadow-md">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                        <span>Shaktimaan Mission: Anti-Waste Protocol</span>
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-black mt-3 tracking-tight leading-none header-font">
+                        Rescuing Idle <span class="text-shakti-gold">AI Compute</span> & Expiring <span class="text-shakti-saffron">Indian Surplus</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm md:text-base max-w-2xl leading-relaxed">
+                        Why let valuable resources expire? Harness Shaktimaan's power to instantly claim idle local GPU clusters, automated scraping workflows, API endpoints, and fresh premium Indian sweets / foods before they decay.
+                    </p>
+                </div>
+
+                <!-- Live Search/Filter interface -->
+                <div class="mt-8 flex flex-col md:flex-row gap-3 relative z-10">
+                    <div class="relative flex-grow">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5"></i>
+                        <input id="search-input" oninput="applyFilters()" type="text" placeholder="Search H100 GPUs, scraping tokens, organic mangoes, Kanti Sweets..." class="w-full pl-12 pr-4 py-3.5 bg-slate-900/90 text-white border border-slate-800 rounded-2xl focus:ring-2 focus:ring-shakti-saffron focus:outline-none placeholder-slate-500 text-sm font-semibold transition-all">
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="distance-filter" onchange="applyFilters()" class="bg-slate-900 text-white border border-slate-800 rounded-2xl px-4 py-3.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-shakti-saffron">
+                            <option value="all">Any Proximity</option>
+                            <option value="1">&lt; 1 km (Walking)</option>
+                            <option value="3">&lt; 3 km (Fast Drive)</option>
+                            <option value="5">&lt; 5 km (Local Node)</option>
+                        </select>
+                        <select id="sort-filter" onchange="applyFilters()" class="bg-slate-900 text-white border border-slate-800 rounded-2xl px-4 py-3.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-shakti-saffron">
+                            <option value="time">Expiring Soonest</option>
+                            <option value="discount">Highest Savings</option>
+                            <option value="distance">Nearest to Node</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Horizontal Grid Tab Picker -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 scroll-hidden" id="category-container">
+                <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Main Browse Grid Layout with Map Map -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left: List of Urgent Deals -->
+                <div class="lg:col-span-7 xl:col-span-8 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-black text-slate-100 flex items-center gap-2.5 header-font uppercase tracking-wider">
+                            <span class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-shakti-saffron opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-shakti-500"></span>
+                            </span>
+                            Active Rescue Pipeline
+                        </h2>
+                        <span id="deal-count-badge" class="text-xs bg-slate-900 text-slate-300 font-extrabold px-3 py-1 rounded-full border border-slate-800">Calculating...</span>
+                    </div>
+
+                    <!-- Deals Grid -->
+                    <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Dynamic Deal Cards rendered here -->
+                    </div>
+                </div>
+
+                <!-- Right: Shaktimaan Interactive Mock Radar Map Map -->
+                <div class="lg:col-span-5 xl:col-span-4 sticky top-28 hidden lg:block border border-slate-800/80 rounded-3xl overflow-hidden bg-slate-950 shadow-2xl">
+                    <div class="p-4 border-b border-slate-800/80 flex items-center justify-between bg-slate-900/50">
+                        <span class="text-xs font-black tracking-widest text-slate-400 uppercase header-font">Shakti Radar Monitor</span>
+                        <div class="flex items-center gap-1.5 text-xs text-shakti-gold font-extrabold bg-shakti-saffron/10 px-2.5 py-1 rounded-full border border-shakti-saffron/20">
+                            <div class="w-2 h-2 bg-shakti-gold rounded-full animate-pulse-fast"></div>
+                            <span id="active-radar-location">Radar: HSR Layout</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Radar Graphic Container -->
+                    <div class="h-[520px] bg-slate-950 relative overflow-hidden">
+                        <!-- Grid Lines to simulate technological tracking -->
+                        <div class="absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+                        
+                        <!-- Pulse Ring Effects -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full border border-shakti-saffron/15 animate-ping duration-[6000ms]"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-shakti-gold/20 animate-pulse"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-shakti-500/10"></div>
+
+                        <!-- Local Bengaluru simulated roads -->
+                        <div class="absolute top-1/4 left-0 w-full h-1 bg-slate-900/60 transform rotate-2"></div>
+                        <div class="absolute top-2/3 left-0 w-full h-1.5 bg-slate-900/60 transform -rotate-2"></div>
+                        <div class="absolute left-1/3 top-0 w-1 h-full bg-slate-900/60 transform rotate-12"></div>
+                        <div class="absolute left-2/3 top-0 w-2 h-full bg-slate-900/60 transform -rotate-6"></div>
+
+                        <!-- Center Node: Shaktimaan Savior Marker -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
+                            <div class="bg-gradient-to-tr from-shakti-saffron to-shakti-gold text-slate-950 p-3 rounded-full shadow-lg shadow-shakti-saffron/40 border-2 border-white animate-bounce">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[10px] bg-slate-900 text-white px-2.5 py-1 rounded-md font-extrabold mt-2 shadow-md border border-slate-800 whitespace-nowrap uppercase tracking-widest header-font">Your Node</span>
+                        </div>
+
+                        <!-- Dynamic Active Pins Container -->
+                        <div id="map-pins-container"></div>
+                    </div>
+                    <div class="p-4 bg-slate-900/40 border-t border-slate-800/80 text-center">
+                        <p class="text-[11px] text-slate-400">Claim items on the radar to deploy Shaktimaan's optimized resource conservation routine.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- MERCHANT PANEL TAB -->
+        <!-- ============================================ -->
+        <section id="tab-merchant" class="hidden space-y-6">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Left: Form to Post New Surplus -->
+                <div class="md:col-span-2 bg-slate-950 rounded-3xl border border-slate-800 shadow-2xl p-6 space-y-6">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-100 header-font uppercase tracking-wider">Broadcast Idle Surplus / Compute Capacity</h2>
+                        <p class="text-xs text-slate-400 mt-1">Saviours are standby. Instantly push your idle GPU power, unfinished batch jobs, or expiring local Indian food surplus.</p>
+                    </div>
+
+                    <form id="new-deal-form" onsubmit="handleCreateDeal(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Business / Provider Name</label>
+                                <input type="text" id="merchant-name" required placeholder="e.g., Bengaluru AI Lab / Haldiram's" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-shakti-saffron transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Category Class</label>
+                                <select id="merchant-category" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-shakti-saffron transition-all">
+                                    <option value="AI Compute & API">AI Compute & API</option>
+                                    <option value="Automation Pipelines">Automation Pipelines</option>
+                                    <option value="Surplus Food & Halwai">Surplus Food & Halwai</option>
+                                    <option value="Quick Commerce Surplus">Quick Commerce Surplus</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Surplus Title (The Asset)</label>
+                            <input type="text" id="deal-title" required placeholder="e.g., 2 Hours of Idle Nvidia A100 GPU Cluster" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-shakti-saffron transition-all">
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Standard Market Price (₹)</label>
+                                <input type="number" step="1" id="deal-original-price" required placeholder="1200" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-shakti-saffron transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Shakti Saved Price (₹)</label>
+                                <input type="number" step="1" id="deal-discounted-price" required placeholder="350" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-shakti-saffron transition-all">
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Quantity / Slots</label>
+                                <input type="number" id="deal-quantity" required placeholder="3" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-shakti-saffron transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Offer Validity window</label>
+                                <select id="deal-duration" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-shakti-saffron transition-all">
+                                    <option value="15">15 Minutes (Extreme Emergency)</option>
+                                    <option value="30">30 Minutes</option>
+                                    <option value="60" selected>1 Hour</option>
+                                    <option value="120">2 Hours</option>
+                                    <option value="240">4 Hours</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Simulated Proximity Range (km)</label>
+                                <input type="number" step="0.1" id="deal-distance" required placeholder="1.2" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-shakti-saffron transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Thematic Asset Image Selection</label>
+                            <div class="grid grid-cols-5 gap-2" id="image-selector">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-shakti-saffron to-shakti-500 hover:from-shakti-saffron/90 hover:to-shakti-500/90 text-slate-950 font-black py-3.5 px-4 rounded-xl shadow-lg shadow-shakti-saffron/25 transition-all flex items-center justify-center gap-2 text-sm uppercase tracking-wider header-font">
+                            <i data-lucide="radio" class="w-5 h-5"></i>
+                            <span>Broadcast to Shaktimaan Network</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Col: Active Merchant Analytics & Live Grid -->
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-slate-950 to-slate-900 text-white rounded-3xl p-5 border border-slate-800 shadow-xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-xs tracking-wider uppercase text-slate-400">Node Power Status</h3>
+                            <span class="bg-shakti-saffron/20 text-shakti-saffron border border-shakti-saffron/30 text-[10px] px-2.5 py-0.5 rounded-full font-bold">ONLINE</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-850">
+                                <p class="text-[10px] text-slate-400">SLA Rescued</p>
+                                <p class="text-xl font-extrabold mt-1 text-shakti-gold" id="analytics-redeemed">1,142 Runs</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-850">
+                                <p class="text-[10px] text-slate-400">Restored Revenue</p>
+                                <p class="text-xl font-extrabold text-eco-500 mt-1">₹3,91,400</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live listings editor manager -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
+                        <h3 class="font-extrabold text-sm text-slate-200 header-font uppercase tracking-wider">Your Active Broadcasts</h3>
+                        <div id="merchant-active-list" class="space-y-3">
+                            <!-- Dynamic Active Listings -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- ECO-IMPACT TRACKER TAB -->
+        <!-- ============================================ -->
+        <section id="tab-impact" class="hidden max-w-4xl mx-auto space-y-8">
+            <div class="text-center space-y-3">
+                <span class="bg-shakti-saffron/10 text-shakti-saffron border border-shakti-saffron/20 font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-widest">Shakti Conservation Ledger</span>
+                <h1 class="text-3xl md:text-4xl font-black text-white tracking-tight header-font uppercase">Your Resource Rescue Report</h1>
+                <p class="text-slate-400 text-sm max-w-xl mx-auto">
+                    By repurposing expired/idle compute runs and food, you avoid redundant electricity grid strain and food decay. Real, trackable, green change!
+                </p>
+            </div>
+
+            <!-- Impact Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="bg-slate-950 rounded-3xl p-6 border border-slate-800 shadow-xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-shakti-saffron"></div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Estimated Rupees Saved</span>
+                            <div class="p-2 bg-shakti-saffron/10 rounded-xl text-shakti-saffron">
+                                <i data-lucide="indian-rupee" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-black text-white mt-4">₹<span id="impact-wallet">14,280</span></p>
+                        <p class="text-xs text-slate-400 mt-2">Saved directly compared to standard compute tier prices and retail menus.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-900 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Saver Rank Badge</span>
+                        <span class="font-bold text-shakti-gold uppercase tracking-widest text-[10px]">Budget Overlord</span>
+                    </div>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="bg-slate-950 rounded-3xl p-6 border border-slate-800 shadow-xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-shakti-gold"></div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Carbon Offset Index</span>
+                            <div class="p-2 bg-shakti-gold/10 rounded-xl text-shakti-gold">
+                                <i data-lucide="globe" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-black text-white mt-4"><span id="impact-co2">284.2</span> kg CO₂e</p>
+                        <p class="text-xs text-slate-400 mt-2">Carbon avoided by using idle cloud energy and saving food items.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-900 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Equivalence</span>
+                        <span class="font-bold text-shakti-saffron">14 Himalayan Pine Trees</span>
+                    </div>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="bg-slate-950 rounded-3xl p-6 border border-slate-800 shadow-xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-cyber-500"></div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Rescues Executed</span>
+                            <div class="p-2 bg-cyber-500/10 rounded-xl text-cyber-400">
+                                <i data-lucide="shield" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-black text-white mt-4"><span id="impact-items">57</span> Items</p>
+                        <p class="text-xs text-slate-400 mt-2">Total AI runs, API allocations, and food portions claimed by your node.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-900 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Network Level</span>
+                        <span class="font-bold text-cyber-400 uppercase tracking-widest text-[10px]">Cloud Hero</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shaktimaan Nostalgic Leveling & "Chhoti Chhoti Baatein" Advice Card -->
+            <div class="bg-gradient-to-br from-slate-950 via-shakti-700/10 to-slate-950 text-white rounded-3xl p-6 shadow-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 flex-grow">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-shakti-gold text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-md uppercase tracking-wider">LEVEL 5 SAVIOR</span>
+                        <h3 class="font-bold text-xl header-font text-shakti-gold">Next Title: Yogic Tech Hero</h3>
+                    </div>
+                    <p class="text-slate-300 text-xs leading-relaxed max-w-xl">
+                        <b class="text-shakti-saffron">Chhoti Chhoti Baatein:</b> "My fellow citizens, saving idle computational energy is just like turning off a glowing house bulb. Every micro-watt conserved guards our Indian national grid against overloads. Be wise!"
+                    </p>
+                </div>
+                <div class="w-full md:w-64 space-y-2 flex-shrink-0">
+                    <div class="flex justify-between text-xs font-bold text-slate-400">
+                        <span>Save Meter (57/70 Claims)</span>
+                        <span class="text-shakti-gold">81%</span>
+                    </div>
+                    <div class="w-full bg-slate-900 h-3 rounded-full overflow-hidden border border-slate-850">
+                        <div class="bg-gradient-to-r from-shakti-saffron via-shakti-gold to-eco-500 h-full rounded-full" style="width: 81%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- INTERACTIVE RESERVATION / CLAIM MODAL -->
+    <!-- ============================================ -->
+    <div id="reservation-modal" class="fixed inset-0 bg-slate-950/90 z-50 backdrop-blur-md flex items-center justify-center p-4 hidden animate-fade-in">
+        <div class="bg-slate-900 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative border border-slate-800">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-shakti-600 to-shakti-saffron px-5 py-4 text-white flex items-center justify-between border-b border-slate-850">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shield-alert" class="w-5 h-5 animate-spin"></i>
+                    <span class="font-extrabold tracking-widest text-xs uppercase header-font">Shakti Asset Reservation</span>
+                </div>
+                <button onclick="closeModal()" class="hover:bg-slate-800/80 p-1.5 rounded-xl text-white transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="p-6 space-y-5">
+                <!-- Store/Company Summary -->
+                <div class="flex items-start gap-4">
+                    <img id="modal-deal-image" src="" alt="Deal Image" class="w-16 h-16 rounded-2xl object-cover border border-slate-800 flex-shrink-0">
+                    <div class="space-y-1 overflow-hidden">
+                        <p id="modal-merchant-name" class="text-[10px] font-bold text-shakti-gold uppercase tracking-widest truncate"></p>
+                        <h3 id="modal-deal-title" class="font-black text-slate-100 text-sm leading-tight line-clamp-2 header-font"></h3>
+                        <p class="text-xs text-cyber-400 font-bold flex items-center gap-1">
+                            <i data-lucide="navigation" class="w-3 h-3 text-shakti-saffron"></i>
+                            <span id="modal-deal-distance"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Emergency countdown timer -->
+                <div class="bg-slate-950 p-4 rounded-2xl border border-slate-850 text-center space-y-1 shadow-inner">
+                    <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Lock expires & item is released back in:</p>
+                    <p id="modal-countdown" class="text-3xl font-black text-shakti-saffron tracking-widest font-mono">15:00</p>
+                </div>
+
+                <!-- Stats price Grid -->
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-slate-950 p-3 rounded-2xl border border-slate-850 shadow-inner">
+                        <span class="text-[9px] text-slate-400 uppercase font-black tracking-wider">Rescue Rate</span>
+                        <p id="modal-price" class="text-lg font-black text-white mt-1"></p>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-2xl border border-slate-850 shadow-inner">
+                        <span class="text-[9px] text-slate-400 uppercase font-black tracking-wider">Rupees Saved</span>
+                        <p id="modal-savings" class="text-lg font-black text-eco-500 mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Code Generation Box -->
+                <div class="space-y-2 text-center bg-slate-950 p-4 rounded-2xl border border-slate-800 border-dashed">
+                    <div class="h-10 flex justify-center items-center overflow-hidden opacity-90">
+                        <!-- Simulated CSS Barcode -->
+                        <div class="flex items-center gap-[2.5px] bg-white h-8 w-44 p-1.5 rounded">
+                            <div class="w-[3px] bg-slate-950 h-full"></div><div class="w-[1px] bg-slate-950 h-full"></div><div class="w-[4px] bg-slate-950 h-full"></div><div class="w-[2px] bg-slate-950 h-full"></div><div class="w-[1.5px] bg-slate-950 h-full"></div><div class="w-[3px] bg-slate-950 h-full"></div><div class="w-[2px] bg-slate-950 h-full"></div><div class="w-[4px] bg-slate-950 h-full"></div><div class="w-[1px] bg-slate-950 h-full"></div><div class="w-[2.5px] bg-slate-950 h-full"></div><div class="w-[3px] bg-slate-950 h-full"></div><div class="w-[1.5px] bg-slate-950 h-full"></div>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 font-extrabold tracking-widest uppercase font-mono">NODE-REF: SKT-SURPLUS-8273</p>
+                </div>
+
+                <div class="text-[11px] text-slate-400 leading-relaxed flex gap-2.5">
+                    <i data-lucide="info" class="w-4 h-4 text-shakti-gold flex-shrink-0 mt-0.5"></i>
+                    <span>For digital/AI compute, the platform auto-injects secure keys once you complete claiming. For physical food boxes, present this code on your device to the local shopkeeper.</span>
+                </div>
+            </div>
+
+            <!-- Claim button -->
+            <div class="p-4 bg-slate-950 border-t border-slate-850 flex gap-2">
+                <button onclick="confirmClaim()" class="w-full bg-gradient-to-r from-shakti-saffron to-shakti-gold hover:from-shakti-saffron hover:to-shakti-gold text-slate-950 font-black py-3.5 rounded-xl transition-all text-xs uppercase tracking-wider header-font">
+                    Activate Shakti Claim Code
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm w-full"></div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-3 text-xs text-slate-500">
+            <div class="flex items-center justify-center gap-2">
+                <div class="bg-shakti-saffron/20 p-1.5 rounded-full text-shakti-saffron">
+                    <i data-lucide="shield" class="w-4 h-4"></i>
+                </div>
+                <span class="font-extrabold text-slate-400 uppercase tracking-widest header-font text-sm">Shaktimaan Initiative</span>
+            </div>
+            <p class="font-semibold text-slate-400">&copy; 2026 Shaktimaan Surplus Engine. Custom designed for the Vibe2Ship Building Phase.</p>
+            <p class="max-w-md mx-auto">Providing a second life to underutilized Indian cloud environments, local bakeries, and organic agricultural yields through instant grid reallocation.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- APP STATE AND LOGIC -->
+    <!-- ============================================ -->
+    <script>
+        // INDIAN MOCK DATA (Combining compute capacity + traditional localized items)
+        let deals = [
+            {
+                id: 1,
+                title: "H100 Core GPU Instance (2-Hour Idle Allocation Window)",
+                merchant: "NammaCompute Labs",
+                category: "AI Compute & API",
+                originalPrice: 2800,
+                discountedPrice: 650,
+                quantity: 1,
+                distance: 0.3,
+                image: "https://images.unsplash.com/photo-1591453089816-0fbb971b454c?auto=format&fit=crop&w=600&q=80",
+                expiryTime: new Date(Date.now() + 18 * 60000), // 18 mins
+                xPercent: 48,
+                yPercent: 32,
+                badgeText: "High GPU Compute"
+            },
+            {
+                id: 2,
+                title: "Deep Learning NLP Model Translation Batch (8M Words Max)",
+                merchant: "IndiGen Language Models",
+                category: "AI Compute & API",
+                originalPrice: 1600,
+                discountedPrice: 380,
+                quantity: 2,
+                distance: 1.2,
+                image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
+                expiryTime: new Date(Date.now() + 45 * 60000), // 45 mins
+                xPercent: 72,
+                yPercent: 22,
+                badgeText: "Compute Tokens"
+            },
+            {
+                id: 3,
+                title: "Pure Saffron Kaju Katli & Paneer Samosa Party Platter",
+                merchant: "Kanti Sweets",
+                category: "Surplus Food & Halwai",
+                originalPrice: 850,
+                discountedPrice: 220,
+                quantity: 6,
+                distance: 0.7,
+                image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80",
+                expiryTime: new Date(Date.now() + 85 * 60000), // 85 mins
+                xPercent: 25,
+                yPercent: 68,
+                badgeText: "Halwai Fresh"
+            },
+            {
+                id: 4,
+                title: "Preloaded Python Scraping Pipeline (Unused Job Queue Runs)",
+                merchant: "DeltaAI Automations",
+                category: "Automation Pipelines",
+                originalPrice: 950,
+                discountedPrice: 190,
+                quantity: 4,
+                distance: 2.1,
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+                expiryTime: new Date(Date.now() + 140 * 60000), // 2.3 hours
+                xPercent: 55,
+                yPercent: 80,
+                badgeText: "Scraper Jobs"
+            },
+            {
+                id: 5,
+                title: "Organic Alphonsos & Sweet Pomegranate Combo (3.5 Kg)",
+                merchant: "Safal Organics",
+                category: "Quick Commerce Surplus",
+                originalPrice: 1100,
+                discountedPrice: 340,
+                quantity: 3,
+                distance: 0.9,
+                image: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80",
+                expiryTime: new Date(Date.now() + 32 * 60000), // 32 mins
+                xPercent: 80,
+                yPercent: 54,
+                badgeText: "Fresh Produce"
+            },
+            {
+                id: 6,
+                title: "AI Voice Synthesis & Local Dubbing Render Farm Lease",
+                merchant: "Swarav Solutions",
+                category: "Automation Pipelines",
+                originalPrice: 2100,
+                discountedPrice: 490,
+                quantity: 2,
+                distance: 3.5,
+                image: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=600&q=80",
+                expiryTime: new Date(Date.now() + 200 * 60000), // 3.3 hours
+                xPercent: 33,
+                yPercent: 44,
+                badgeText: "Voice Farms"
+            }
+        ];
+
+        // LOCAL INDIAN LOCATION SELECTOR MAP Matrix coordinates
+        const COORDINATES_DATABASE = {
+            hsr: { lat: 12.9128, lng: 77.6387, label: "Radar: HSR Layout, BLR" },
+            indiranagar: { lat: 12.9719, lng: 77.6412, label: "Radar: Indiranagar, BLR" },
+            koramangala: { lat: 12.9352, lng: 77.6244, label: "Radar: Koramangala, BLR" },
+            dlf3: { lat: 28.4950, lng: 77.0898, label: "Radar: Cybercity, GGN" },
+            bkc: { lat: 19.0596, lng: 72.8681, label: "Radar: BKC, Mumbai" }
+        };
+
+        const ILLUSTRATIVE_IMAGES = [
+            "https://images.unsplash.com/photo-1591453089816-0fbb971b454c?auto=format&fit=crop&w=200&q=80", // Compute
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=200&q=80", // Pipeline
+            "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=200&q=80", // Sweets
+            "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=200&q=80", // Grocery
+            "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=200&q=80"  // NLP
+        ];
+
+        let categories = ["All", "AI Compute & API", "Automation Pipelines", "Surplus Food & Halwai", "Quick Commerce Surplus"];
+        let selectedCategory = "All";
+        let activeClaimId = null;
+        let reservationTimer = null;
+
+        // Cumulative User Savings Metrics (Simulated)
+        let savingsState = {
+            money: 14280,
+            co2: 284.2,
+            items: 57
+        };
+
+        // IN-APP CUSTOM TOAST ENGINE (Prevents native alert disruption)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let borderClasses = "border-shakti-gold/40 text-shakti-gold bg-slate-900";
+            let iconName = "check-circle";
+            
+            if (type === 'error') {
+                borderClasses = "border-shakti-500/40 text-shakti-500 bg-slate-900";
+                iconName = "shield-alert";
+            } else if (type === 'info') {
+                borderClasses = "border-cyber-500/40 text-cyber-400 bg-slate-900";
+                iconName = "info";
+            }
+
+            toast.className = `p-4 rounded-2xl border flex items-center gap-3.5 shadow-2xl transition-all duration-300 transform translate-y-3 opacity-0 ${borderClasses}`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 flex-shrink-0"></i>
+                <div class="text-xs font-bold leading-relaxed">${message}</div>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Slide Up & Fade In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-3', 'opacity-0');
+            }, 10);
+
+            // Dissolve Out
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-12px]');
+                setTimeout(() => toast.remove(), 400);
+            }, 4500);
+        }
+
+        // TAB NAVIGATION ROUTER
+        function switchTab(tabId) {
+            document.querySelectorAll('main > section').forEach(section => section.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('nav > button').forEach(button => {
+                button.classList.remove('text-shakti-saffron', 'bg-shakti-saffron/10', 'border', 'border-shakti-saffron/20');
+                button.classList.add('text-slate-400');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-shakti-saffron', 'bg-shakti-saffron/10', 'border', 'border-shakti-saffron/20');
+            }
+        }
+
+        // GEOLOCATION RADAR SIMULATOR
+        function updateLocationCoordinates() {
+            const locKey = document.getElementById('global-location').value;
+            const data = COORDINATES_DATABASE[locKey];
+            if (data) {
+                document.getElementById('active-radar-location').textContent = data.label.replace('Radar:', '').trim();
+                showToast(`Re-indexing Shaktimaan Radar to search near ${data.label.split(':')[1].trim()}...`, 'info');
+                
+                // Shuffle locations dynamically to represent changing server zones
+                deals.forEach(deal => {
+                    deal.distance = parseFloat((Math.random() * 4.2 + 0.3).toFixed(1));
+                    deal.xPercent = Math.floor(Math.random() * 70) + 15;
+                    deal.yPercent = Math.floor(Math.random() * 70) + 15;
+                });
+                
+                applyFilters();
+            }
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('category-container');
+            container.innerHTML = categories.map(cat => {
+                const isSelected = selectedCategory === cat;
+                return `
+                    <button onclick="selectCategory('${cat}')" class="px-4.5 py-2.5 rounded-full text-xs font-black transition-all whitespace-nowrap shadow-md border header-font uppercase tracking-wider ${
+                        isSelected 
+                        ? 'bg-gradient-to-r from-shakti-saffron to-shakti-gold text-slate-950 border-shakti-saffron shadow-shakti-saffron/20' 
+                        : 'bg-slate-950 hover:bg-slate-900 text-slate-300 border-slate-800/80'
+                    }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategories();
+            applyFilters();
+        }
+
+        // EXPIRY COUNTDOWN STRING BUILDER
+        function formatDuration(expiryTime) {
+            const diff = new Date(expiryTime) - new Date();
+            if (diff <= 0) return "Expired";
+            const mins = Math.floor(diff / 60000);
+            const secs = Math.floor((diff % 60000) / 1000);
+            if (mins < 60) {
+                return `${mins}:${secs.toString().padStart(2, '0')} remaining`;
+            } else {
+                const hrs = Math.floor(mins / 60);
+                const remainingMins = mins % 60;
+                return `${hrs}h ${remainingMins}m remaining`;
+            }
+        }
+
+        // FILTER AND SORT CONTROLLER
+        function applyFilters() {
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const maxDistance = document.getElementById('distance-filter').value;
+            const sortVal = document.getElementById('sort-filter').value;
+
+            let filteredDeals = [...deals];
+
+            // Category matching
+            if (selectedCategory !== "All") {
+                filteredDeals = filteredDeals.filter(d => d.category === selectedCategory);
+            }
+
+            // Text search query matching
+            if (searchQuery) {
+                filteredDeals = filteredDeals.filter(d => 
+                    d.title.toLowerCase().includes(searchQuery) || 
+                    d.merchant.toLowerCase().includes(searchQuery) ||
+                    (d.badgeText && d.badgeText.toLowerCase().includes(searchQuery))
+                );
+            }
+
+            // Proximity thresholds
+            if (maxDistance !== "all") {
+                const threshold = parseFloat(maxDistance);
+                filteredDeals = filteredDeals.filter(d => d.distance <= threshold);
+            }
+
+            // Sorting engine
+            if (sortVal === "time") {
+                filteredDeals.sort((a, b) => new Date(a.expiryTime) - new Date(b.expiryTime));
+            } else if (sortVal === "discount") {
+                filteredDeals.sort((a, b) => {
+                    const savingsA = a.originalPrice - a.discountedPrice;
+                    const savingsB = b.originalPrice - b.discountedPrice;
+                    return savingsB - savingsA;
+                });
+            } else if (sortVal === "distance") {
+                filteredDeals.sort((a, b) => a.distance - b.distance);
+            }
+
+            renderDeals(filteredDeals);
+            renderMapPins(filteredDeals);
+            document.getElementById('deal-count-badge').textContent = `${filteredDeals.length} Live Items`;
+        }
+
+        // RENDER LIVE DEALS LISTING GRID
+        function renderDeals(dealsToRender) {
+            const grid = document.getElementById('deals-grid');
+            if (dealsToRender.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-slate-950 border border-slate-800/80 rounded-3xl p-12 text-center space-y-4">
+                        <div class="bg-slate-900 p-4 rounded-full w-14 h-14 flex items-center justify-center mx-auto text-slate-500 border border-slate-800">
+                            <i data-lucide="package-search" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-200">No active surplus matching parameters</h4>
+                        <p class="text-xs text-slate-400 max-w-sm mx-auto">Try extending your radar filter distance, search keywords, or change Indian region selector.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = dealsToRender.map(deal => {
+                const percentageSaved = Math.round(((deal.originalPrice - deal.discountedPrice) / deal.originalPrice) * 100);
+                const expired = new Date(deal.expiryTime) <= new Date();
+
+                const isCompute = deal.category.includes("AI") || deal.category.includes("Pipeline");
+                const cardAccentClass = isCompute ? 'hover:border-cyber-500/50 hover:shadow-cyber-500/5' : 'hover:border-shakti-saffron/50 hover:shadow-shakti-saffron/5';
+                const badgeColorClass = isCompute ? 'bg-cyber-500/20 text-cyber-300 border-cyber-500/30' : 'bg-shakti-saffron/20 text-shakti-saffron border-shakti-saffron/30';
+
+                return `
+                    <div class="bg-slate-950 border border-slate-850 ${cardAccentClass} rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 relative group flex flex-col justify-between" id="deal-card-${deal.id}" onmouseenter="highlightPin(${deal.id}, true)" onmouseleave="highlightPin(${deal.id}, false)">
+                        
+                        <!-- Shakti Savings Flag -->
+                        <span class="absolute top-3.5 left-3.5 bg-shakti-saffron text-slate-950 text-[10px] font-black px-2.5 py-1 rounded-full shadow-lg z-10 uppercase tracking-wider header-font">
+                            Save ${percentageSaved}%
+                        </span>
+
+                        <div>
+                            <!-- Cover Graphics -->
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="${deal.image}" alt="${deal.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                                    <div class="flex items-center gap-1.5 text-[10px] font-bold bg-slate-950/90 px-3 py-1.5 rounded-full border border-slate-800 backdrop-blur-md">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-shakti-saffron animate-pulse"></i>
+                                        <span class="deal-countdown font-mono text-slate-200" data-id="${deal.id}" data-time="${deal.expiryTime}">${formatDuration(deal.expiryTime)}</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 text-[10px] bg-slate-950/90 px-3 py-1.5 rounded-full border border-slate-800 backdrop-blur-md font-bold">
+                                        <i data-lucide="navigation" class="w-3 h-3 text-shakti-gold"></i>
+                                        <span>${deal.distance} km</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Specs -->
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-widest block truncate">${deal.merchant}</span>
+                                    <span class="text-[8px] border ${badgeColorClass} px-2 py-0.5 rounded-full font-black whitespace-nowrap uppercase tracking-widest">${deal.badgeText || "Active"}</span>
+                                </div>
+                                <h3 class="font-extrabold text-slate-100 text-sm leading-snug group-hover:text-shakti-gold transition-all line-clamp-2 header-font">${deal.title}</h3>
+                                <div class="flex items-center gap-2 pt-2 border-t border-slate-900/50">
+                                    <span class="text-xl font-black text-white">₹${deal.discountedPrice}</span>
+                                    <span class="text-xs text-slate-500 line-through font-bold">₹${deal.originalPrice}</span>
+                                    <span class="ml-auto text-[9px] text-shakti-gold bg-shakti-saffron/10 border border-shakti-saffron/20 px-2 py-0.5 rounded font-black uppercase tracking-wider">${deal.quantity} Left</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Execution -->
+                        <div class="p-4 pt-0">
+                            <button onclick="openClaimModal(${deal.id})" ${expired ? 'disabled' : ''} class="w-full ${expired ? 'bg-slate-900 text-slate-500 border border-slate-850' : 'bg-gradient-to-r from-shakti-saffron to-shakti-500 hover:from-shakti-saffron hover:to-shakti-500 text-slate-950'} font-black py-3 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-md uppercase tracking-wider header-font">
+                                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                                <span>${expired ? 'Slot Expired' : 'Reserve Asset Now'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // RENDERS MAP PIN ELEMENTS AT LOCATIONS
+        function renderMapPins(dealsToRender) {
+            const container = document.getElementById('map-pins-container');
+            container.innerHTML = dealsToRender.map(deal => {
+                const isCompute = deal.category.includes("AI") || deal.category.includes("Pipeline");
+                const pinColor = isCompute ? 'bg-cyber-500 text-slate-950' : 'bg-shakti-saffron text-slate-950';
+                const iconName = isCompute ? 'cpu' : 'store';
+                return `
+                    <div id="map-pin-${deal.id}" class="absolute flex flex-col items-center group transition-all duration-300" style="left: ${deal.xPercent}%; top: ${deal.yPercent}%;">
+                        <div class="${pinColor} p-2 rounded-full shadow-lg border-2 border-slate-950 hover:scale-125 transition-all cursor-pointer chakra-glow animate-pulse-fast">
+                            <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <div class="hidden group-hover:block absolute bottom-8 bg-slate-900 text-slate-100 border border-slate-800 text-[9px] font-black py-1 px-2.5 rounded shadow-2xl whitespace-nowrap z-30 header-font uppercase tracking-wider">
+                            ${deal.merchant} • ₹${deal.discountedPrice}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // DYNAMIC GRAPHICAL MAP CORRELATION INTERACTION
+        function highlightPin(id, isHighlighted) {
+            const pin = document.getElementById(`map-pin-${id}`);
+            if (!pin) return;
+            if (isHighlighted) {
+                pin.classList.add('scale-125', 'z-20');
+                pin.children[0].classList.add('ring-4', 'ring-shakti-gold/50');
+            } else {
+                pin.classList.remove('scale-125', 'z-20');
+                pin.children[0].classList.remove('ring-4', 'ring-shakti-gold/50');
+            }
+        }
+
+        // LIVE INTERVAL LOOP TICKER FOR EXPIRIES
+        function startTimerTicker() {
+            setInterval(() => {
+                document.querySelectorAll('.deal-countdown').forEach(timer => {
+                    const expiry = timer.getAttribute('data-time');
+                    timer.textContent = formatDuration(expiry);
+                });
+            }, 1000);
+        }
+
+        // OPEN RADAR CLAIM PROCESS FLOW
+        function openClaimModal(id) {
+            const deal = deals.find(d => d.id === id);
+            if (!deal) return;
+            activeClaimId = id;
+
+            document.getElementById('modal-deal-image').src = deal.image;
+            document.getElementById('modal-merchant-name').textContent = deal.merchant;
+            document.getElementById('modal-deal-title').textContent = deal.title;
+            document.getElementById('modal-deal-distance').textContent = `${deal.distance} km away`;
+            document.getElementById('modal-price').textContent = `₹${deal.discountedPrice}`;
+            document.getElementById('modal-savings').textContent = `₹${deal.originalPrice - deal.discountedPrice}`;
+
+            let secondsLeft = 15 * 60;
+            const clock = document.getElementById('modal-countdown');
+            clock.textContent = "15:00";
+
+            if (reservationTimer) clearInterval(reservationTimer);
+            reservationTimer = setInterval(() => {
+                secondsLeft--;
+                const m = Math.floor(secondsLeft / 60);
+                const s = secondsLeft % 60;
+                clock.textContent = `${m}:${s.toString().padStart(2, '0')}`;
+                if (secondsLeft <= 0) {
+                    clearInterval(reservationTimer);
+                    closeModal();
+                    showToast("Reservation time elapsed! Slot released back to public pool.", "error");
+                }
+            }, 1000);
+
+            document.getElementById('reservation-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('reservation-modal').classList.add('hidden');
+            if (reservationTimer) clearInterval(reservationTimer);
+        }
+
+        // SUCCESSFUL SURPLUS RESCUE TRANSACTION
+        function confirmClaim() {
+            const deal = deals.find(d => d.id === activeClaimId);
+            if (!deal) return;
+
+            deal.quantity -= 1;
+            if (deal.quantity <= 0) {
+                deals = deals.filter(d => d.id !== activeClaimId);
+            }
+
+            // Record cumulative saved analytics increments
+            const savedDiff = deal.originalPrice - deal.discountedPrice;
+            savingsState.money += savedDiff;
+            
+            const isCompute = deal.category.includes("AI") || deal.category.includes("Pipeline");
+            savingsState.co2 += isCompute ? 6.2 : 3.4; // 6.2 kg CO2 saved per AI batch saved, 3.4 per traditional sweet/meal saved
+            savingsState.items += 1;
+
+            updateDashboardImpact();
+            closeModal();
+            applyFilters();
+
+            const platformKey = "SKT-KEY-" + Math.floor(10000 + Math.random() * 90000);
+            showToast(`Asset Block claimed! Rupee saving of ₹${savedDiff} credited to your node.`, 'success');
+
+            // Generate terminal-themed access code popup (Replaces Alert box)
+            const detailsHtml = `
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl space-y-4 max-w-sm w-full mx-auto shadow-2xl relative z-50 text-center animate-bounce-short">
+                    <div class="bg-shakti-saffron/10 text-shakti-saffron p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto border border-shakti-saffron/30">
+                        <i data-lucide="terminal" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-sm text-white uppercase tracking-wider header-font">
+                        Node Activation Keys Issued
+                    </h3>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 text-left text-[11px] font-mono text-slate-300 space-y-1 shadow-inner">
+                        <p class="text-slate-500"># SHAKTI SAVIOR SECURE PROTOCOL</p>
+                        <p>PROVIDER: ${deal.merchant}</p>
+                        <p>RESOURCE: ${deal.title}</p>
+                        <p class="text-shakti-gold">ACCESS KEY: ${platformKey}</p>
+                        <p>ROUTING: hsr-hub.shaktimaan-grid.in</p>
+                    </div>
+                    <p class="text-[10px] text-slate-400">If compute, configuration keys are now actively linked. If food/materials, present this security credential code at the counter.</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="w-full bg-slate-800 hover:bg-slate-750 py-3 rounded-xl text-xs font-black text-white uppercase tracking-wider header-font transition-all">Close Terminal Node</button>
+                </div>
+            `;
+            const overlay = document.createElement('div');
+            overlay.className = "fixed inset-0 bg-slate-950/90 z-[60] flex items-center justify-center p-4 backdrop-blur-md";
+            overlay.innerHTML = detailsHtml;
+            document.body.appendChild(overlay);
+            lucide.createIcons();
+        }
+
+        // UPDATE SAVINGS NUMBERS
+        function updateDashboardImpact() {
+            document.getElementById('impact-wallet').textContent = savingsState.money.toLocaleString('en-IN');
+            document.getElementById('impact-co2').textContent = savingsState.co2.toFixed(1);
+            document.getElementById('impact-items').textContent = savingsState.items;
+        }
+
+        // CREATE SURPLUS LISTING FROM PORTAL
+        function handleCreateDeal(event) {
+            event.preventDefault();
+
+            const merchantName = document.getElementById('merchant-name').value;
+            const category = document.getElementById('merchant-category').value;
+            const title = document.getElementById('deal-title').value;
+            const originalPrice = parseFloat(document.getElementById('deal-original-price').value);
+            const discountedPrice = parseFloat(document.getElementById('deal-discounted-price').value);
+            const quantity = parseInt(document.getElementById('deal-quantity').value);
+            const duration = parseInt(document.getElementById('deal-duration').value);
+            const distance = parseFloat(document.getElementById('deal-distance').value) || 1.0;
+
+            const checkedImg = document.querySelector('input[name="selected-cover-img"]:checked');
+            const image = checkedImg ? checkedImg.value : ILLUSTRATIVE_IMAGES[0];
+
+            const xPercent = Math.floor(Math.random() * 65) + 18;
+            const yPercent = Math.floor(Math.random() * 65) + 18;
+
+            const isCompute = category.includes("AI") || category.includes("Pipeline");
+            const badgeText = isCompute ? "Grid Compute" : "Fresh Batch";
+
+            const newDeal = {
+                id: Date.now(),
+                title,
+                merchant: merchantName,
+                category,
+                originalPrice,
+                discountedPrice,
+                quantity,
+                distance,
+                image,
+                expiryTime: new Date(Date.now() + duration * 60000),
+                xPercent,
+                yPercent,
+                badgeText
+            };
+
+            deals.unshift(newDeal);
+            document.getElementById('new-deal-form').reset();
+
+            renderMerchantActiveList();
+            applyFilters();
+            switchTab('browse');
+
+            showToast(`Asset Broadcast successfully routed onto Shaktimaan Radar Node!`, 'success');
+
+            // Flash highlight effects on newly generated item card UI
+            setTimeout(() => {
+                const element = document.getElementById(`deal-card-${newDeal.id}`);
+                if (element) {
+                    element.classList.add('ring-4', 'ring-shakti-gold');
+                    setTimeout(() => element.classList.remove('ring-4', 'ring-shakti-gold'), 3000);
+                }
+            }, 500);
+        }
+
+        // RENDERS CURRENT ACTIVE BROADCASTS list
+        function renderMerchantActiveList() {
+            const list = document.getElementById('merchant-active-list');
+            list.innerHTML = deals.map(deal => {
+                return `
+                    <div class="bg-slate-900 border border-slate-850 p-3.5 rounded-2xl flex items-center justify-between">
+                        <div class="overflow-hidden">
+                            <p class="text-xs font-bold text-slate-200 truncate pr-2 header-font">${deal.title}</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">${deal.merchant} • Qty: ${deal.quantity}</p>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <span class="text-xs text-shakti-saffron font-bold block">₹${deal.discountedPrice}</span>
+                            <span class="text-[8px] bg-emerald-500/10 text-emerald-400 font-black px-1.5 py-0.5 rounded uppercase tracking-wider">Broadcasting</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // PREVIEW IMAGE SELECTOR GRID FOR FORMS
+        function initImageSelector() {
+            const container = document.getElementById('image-selector');
+            container.innerHTML = ILLUSTRATIVE_IMAGES.map((img, idx) => {
+                return `
+                    <label class="cursor-pointer relative rounded-xl overflow-hidden h-11 border-2 border-slate-800 block hover:border-shakti-saffron">
+                        <input type="radio" name="selected-cover-img" value="${img}" class="absolute opacity-0" ${idx === 0 ? 'checked' : ''}>
+                        <img src="${img}" alt="Preview" class="w-full h-full object-cover">
+                    </label>
+                `;
+            }).join('');
+
+            document.querySelectorAll('input[name="selected-cover-img"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    document.querySelectorAll('#image-selector label').forEach(lbl => lbl.classList.remove('border-shakti-saffron', 'ring-2', 'ring-shakti-saffron/20'));
+                    e.target.parentElement.classList.add('border-shakti-saffron', 'ring-2', 'ring-shakti-saffron/20');
+                });
+            });
+        }
+
+        // SYSTEM LOAD ENGINE BOOTSTRAPPER
+        window.onload = () => {
+            renderCategories();
+            applyFilters();
+            renderMerchantActiveList();
+            initImageSelector();
+            startTimerTicker();
+        };
+    </script>
+</body>
+</html>
